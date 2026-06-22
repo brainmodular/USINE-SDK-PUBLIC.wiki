@@ -58,13 +58,13 @@ Dynamic count (N = number of audio channels):
 
 ## Related Examples
 
-- [[reverb|Reverb]] — Another complex audio processor
-- [[audio-volume|AudioVolume]] — Simpler multi-channel audio
-- [[simple-pad|SimplePad]] — Automation recording example
+- [Reverb](reverb) — Another complex audio processor
+- [AudioVolume](audio-volume) — Simpler multi-channel audio
+- [SimplePad](simple-pad) — Automation recording example
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[user-module-base|UserModuleBase Drawing Methods]]
-- [[usine-event-class|UsineEventClass]]
-- [[module-architecture|Module Architecture]]
+- [UserModuleBase Class](user-module-base)
+- [UserModuleBase Drawing Methods](user-module-base)
+- [UsineEventClass](usine-event-class)
+- [Module Architecture](module-architecture)

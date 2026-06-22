@@ -55,12 +55,12 @@ When enabled, comb filter feedback is set to 1.0 and damping to 0, creating an i
 
 ## Related Examples
 
-- [[granulator|Granulator]] — Another complex audio processor
-- [[audio-volume|AudioVolume]] — Simpler audio processing
-- [[ring-mod|RingMod]] — Multi-channel audio effect
+- [Granulator](granulator) — Another complex audio processor
+- [AudioVolume](audio-volume) — Simpler audio processing
+- [RingMod](ring-mod) — Multi-channel audio effect
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[usine-event-class|UsineEventClass]]
-- [[module-architecture|Module Architecture]]
+- [UserModuleBase Class](user-module-base)
+- [UsineEventClass](usine-event-class)
+- [Module Architecture](module-architecture)

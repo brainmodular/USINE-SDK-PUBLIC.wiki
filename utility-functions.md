@@ -60,7 +60,7 @@ hsl.h += 120.0f;  // shift to green
 TUsineColor green = sdkColorAhslToAlphaColor(hsl);
 ```
 
-> **Example:** See [[video-dimmer|VideoDimmer]] for color conversion in practice.
+> **Example:** See [VideoDimmer](video-dimmer) for color conversion in practice.
 
 ---
 
@@ -106,7 +106,7 @@ float sdkDbToCoeff(float dB);     // Decibels to linear coefficient
 - `sdkCoeffToDb`: Returns `20 * log10(coeff)`, clamped to `COEFF_TO_DB_MIN` (-200 dB)
 - `sdkDbToCoeff`: Returns `10^(dB/20)`, returns 0 if dB <= `GAIN_MIN` (-80 dB)
 
-> **Example:** See [[audio-volume|AudioVolume]] for dB conversion usage.
+> **Example:** See [AudioVolume](audio-volume) for dB conversion usage.
 
 ### Math
 
@@ -125,8 +125,8 @@ std::string sdkIntToString(int value);
 
 ## Related Pages
 
-- [[sdk-functions|SDK Functions]] — Global utility functions
-- [[data-types|Data Types & Constants]] — Color types, TPointF, TRectF
-- [[usine-event-class|UsineEventClass]] — Event manipulation
-- [[user-module-base|UserModuleBase Class]] — Module base class and callbacks
-- [[module-architecture|Module Architecture]] — How modules are structured
+- [SDK Functions](sdk-functions) — Global utility functions
+- [Data Types & Constants](data-types) — Color types, TPointF, TRectF
+- [UsineEventClass](usine-event-class) — Event manipulation
+- [UserModuleBase Class](user-module-base) — Module base class and callbacks
+- [Module Architecture](module-architecture) — How modules are structured

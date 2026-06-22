@@ -8,7 +8,7 @@
 
 ## Introduction
 
-This tutorial explains how to create a user module for Usine Hollyhock "from scratch" using **Visual C++** on Windows. It covers project setup and build configuration — for understanding how modules work internally, refer to the [[module-architecture|Module Architecture]] and [[user-module-base|UserModuleBase]] pages.
+This tutorial explains how to create a user module for Usine Hollyhock "from scratch" using **Visual C++** on Windows. It covers project setup and build configuration — for understanding how modules work internally, refer to the [Module Architecture](module-architecture) and [UserModuleBase](user-module-base) pages.
 
 This guide was written for Usine Hollyhock 6+ and Visual Studio Community 2022. Other Visual Studio versions may look slightly different but the steps remain the same.
 
@@ -187,15 +187,15 @@ To debug your module directly in Visual Studio:
 
 ## Next Steps
 
-- Write your module code — see [[getting-started|Getting Started]] for a minimal example
-- Study the [[Home|Examples]] for working demonstrations
-- Read [[module-architecture|Module Architecture]] for the full lifecycle
-- Check [[user-module-base|UserModuleBase]] for all available callbacks
+- Write your module code — see [Getting Started](getting-started) for a minimal example
+- Study the [Examples](Home) for working demonstrations
+- Read [Module Architecture](module-architecture) for the full lifecycle
+- Check [UserModuleBase](user-module-base) for all available callbacks
 
 ---
 
 ## Related Pages
 
-- [[writing-user-modules-macos|Writing User Modules on macOS]]
-- [[getting-started|Getting Started]]
-- [[module-architecture|Module Architecture]]
+- [Writing User Modules on macOS](writing-user-modules-macos)
+- [Getting Started](getting-started)
+- [Module Architecture](module-architecture)

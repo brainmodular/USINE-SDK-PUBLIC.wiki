@@ -59,10 +59,10 @@ User clicks "start job"
 
 ## Related Examples
 
-- [[multithreading|MultiThreading]] — Manual thread management
-- [[ring-mod-multithread|RingModMultithread]] — Real-time multi-threading
+- [MultiThreading](multithreading) — Manual thread management
+- [RingModMultithread](ring-mod-multithread) — Real-time multi-threading
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[sdk-functions|SDK Functions - Synchronization]]
+- [UserModuleBase Class](user-module-base)
+- [SDK Functions - Synchronization](sdk-functions)

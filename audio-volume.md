@@ -63,11 +63,11 @@ int onGetNumberOfParams(int QIdx1, int QIdx2) override
 
 ## Related Examples
 
-- [[ring-mod|RingMod]] — Another multi-channel audio module
-- [[reverb|Reverb]] — Complex multi-channel audio processing
+- [RingMod](ring-mod) — Another multi-channel audio module
+- [Reverb](reverb) — Complex multi-channel audio processing
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[usine-event-class|UsineEventClass]]
-- [[module-architecture|Module Architecture]]
+- [UserModuleBase Class](user-module-base)
+- [UsineEventClass](usine-event-class)
+- [Module Architecture](module-architecture)

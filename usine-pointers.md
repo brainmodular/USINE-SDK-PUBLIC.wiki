@@ -73,9 +73,9 @@ outputPtr.setPointerDataChanged();            // notify downstream
 
 ## Related Examples
 
-- [[global-array|GlobalArray]] — Higher-level data sharing
-- [[usine-chunks|UsineChunks]] — Chunk-based data sharing
+- [GlobalArray](global-array) — Higher-level data sharing
+- [UsineChunks](usine-chunks) — Chunk-based data sharing
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

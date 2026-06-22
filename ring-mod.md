@@ -44,11 +44,11 @@ Dynamic count (N = number of audio channels):
 
 ## Related Examples
 
-- [[ring-mod-multithread|RingModMultithread]] — Same effect with parallel processing
-- [[audio-volume|AudioVolume]] — Simpler multi-channel audio
+- [RingModMultithread](ring-mod-multithread) — Same effect with parallel processing
+- [AudioVolume](audio-volume) — Simpler multi-channel audio
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[usine-event-class|UsineEventClass]]
-- [[module-architecture|Module Architecture]]
+- [UserModuleBase Class](user-module-base)
+- [UsineEventClass](usine-event-class)
+- [Module Architecture](module-architecture)

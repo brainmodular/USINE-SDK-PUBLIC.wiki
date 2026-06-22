@@ -8,7 +8,7 @@
 
 ## Introduction
 
-This tutorial explains how to create a user module for Usine Hollyhock "from scratch" using **Xcode** on macOS. It covers project setup and build configuration — for understanding how modules work internally, refer to the [[module-architecture|Module Architecture]] and [[user-module-base|UserModuleBase]] pages.
+This tutorial explains how to create a user module for Usine Hollyhock "from scratch" using **Xcode** on macOS. It covers project setup and build configuration — for understanding how modules work internally, refer to the [Module Architecture](module-architecture) and [UserModuleBase](user-module-base) pages.
 
 This tutorial was written using Usine Hollyhock SDK 6+ and Xcode 14.
 
@@ -201,15 +201,15 @@ Set `VALID_ARCHS` to `arm64`:
 
 ## Next Steps
 
-- Write your module code — see [[getting-started|Getting Started]] for a minimal example
-- Study the [[Home|Examples]] for working demonstrations
-- Read [[module-architecture|Module Architecture]] for the full lifecycle
-- Check [[user-module-base|UserModuleBase]] for all available callbacks
+- Write your module code — see [Getting Started](getting-started) for a minimal example
+- Study the [Examples](Home) for working demonstrations
+- Read [Module Architecture](module-architecture) for the full lifecycle
+- Check [UserModuleBase](user-module-base) for all available callbacks
 
 ---
 
 ## Related Pages
 
-- [[writing-user-modules-windows|Writing User Modules on Windows]]
-- [[getting-started|Getting Started]]
-- [[module-architecture|Module Architecture]]
+- [Writing User Modules on Windows](writing-user-modules-windows)
+- [Getting Started](getting-started)
+- [Module Architecture](module-architecture)

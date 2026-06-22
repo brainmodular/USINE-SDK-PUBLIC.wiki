@@ -60,9 +60,9 @@ All callbacks are implemented as empty stubs.
 
 ## Related Examples
 
-- [[template-module-simple|TemplateModuleSimple]] — Minimal template (recommended starting point)
-- [[my-module|MyModule]] — Simple working example
+- [TemplateModuleSimple](template-module-simple) — Minimal template (recommended starting point)
+- [MyModule](my-module) — Simple working example
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

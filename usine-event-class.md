@@ -163,7 +163,7 @@ void smooth(TPrecision& oldValue, TPrecision target, TPrecision factor);
 ## Usage Examples
 
 ### Basic Data Processing
-See [[data-multiply|DataMultiply]] for a complete example.
+See [DataMultiply](data-multiply) for a complete example.
 ```cpp
 UsineEventClass input, output;
 
@@ -173,7 +173,7 @@ output.setData(value * 2.0f);
 ```
 
 ### Audio Processing
-See [[audio-volume|AudioVolume]] for a complete example.
+See [AudioVolume](audio-volume) for a complete example.
 ```cpp
 UsineEventClass audioIn, audioOut, gain;
 
@@ -195,7 +195,7 @@ arrayEvt.pushArrayData(99.0f);         // appends, now size=11
 ```
 
 ### MIDI Processing
-See [[midi-transpose|MidiTranspose]] for a complete example.
+See [MidiTranspose](midi-transpose) for a complete example.
 ```cpp
 UsineEventClass midiIn, midiOut;
 
@@ -213,7 +213,7 @@ for (int i = 0; i < size; i++)
 
 ## Related Pages
 
-- [[data-types|Data Types & Constants]] — `TPrecision`, `TUsineColor`, `TUsineMidiCode`, etc.
-- [[module-architecture|Module Architecture]] — How events flow through modules
-- [[user-module-base|UserModuleBase Class]] — Module base class and callbacks
-- [[sdk-functions|SDK Functions]] — Global utility functions
+- [Data Types & Constants](data-types) — `TPrecision`, `TUsineColor`, `TUsineMidiCode`, etc.
+- [Module Architecture](module-architecture) — How events flow through modules
+- [UserModuleBase Class](user-module-base) — Module base class and callbacks
+- [SDK Functions](sdk-functions) — Global utility functions

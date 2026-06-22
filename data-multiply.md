@@ -41,9 +41,9 @@ Multiplies two data inputs and outputs the result. The simplest example of callb
 
 ## Related Examples
 
-- [[template-module-simple|TemplateModuleSimple]] — Another simple data module
-- [[midi-transpose|MidiTranspose]] — Data processing with MIDI
+- [TemplateModuleSimple](template-module-simple) — Another simple data module
+- [MidiTranspose](midi-transpose) — Data processing with MIDI
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

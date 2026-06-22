@@ -12,11 +12,11 @@
 
 ## Description
 
-Same ring modulator as [[ring-mod|RingMod]], but processes channels in parallel using two worker threads. Demonstrates real-time multi-threading with sync primitives.
+Same ring modulator as [RingMod](ring-mod), but processes channels in parallel using two worker threads. Demonstrates real-time multi-threading with sync primitives.
 
 ## Parameters
 
-Same as [[ring-mod|RingMod]] — N audio ins/outs + mod + mix.
+Same as [RingMod](ring-mod) — N audio ins/outs + mod + mix.
 
 ## How It Works
 
@@ -53,12 +53,12 @@ Each thread:
 
 ## Related Examples
 
-- [[ring-mod|RingMod]] — Same effect, single-threaded
-- [[multithreading|MultiThreading]] — Thread and critical section basics
+- [RingMod](ring-mod) — Same effect, single-threaded
+- [MultiThreading](multithreading) — Thread and critical section basics
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[usine-event-class|UsineEventClass]]
-- [[module-architecture|Module Architecture]]
-- [[sdk-functions|SDK Functions - Synchronization]]
+- [UserModuleBase Class](user-module-base)
+- [UsineEventClass](usine-event-class)
+- [Module Architecture](module-architecture)
+- [SDK Functions - Synchronization](sdk-functions)

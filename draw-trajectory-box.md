@@ -52,11 +52,11 @@ Draw complex trajectories/paths on a canvas by clicking and dragging. Supports s
 
 ## Related Examples
 
-- [[draw-box|DrawBox]] — Simpler mouse drawing
-- [[simple-pad|SimplePad]] — Draggable pads with chunk persistence
-- [[data-oscilloscope|DataOscilloscope]] — Path drawing for waveforms
+- [DrawBox](draw-box) — Simpler mouse drawing
+- [SimplePad](simple-pad) — Draggable pads with chunk persistence
+- [DataOscilloscope](data-oscilloscope) — Path drawing for waveforms
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[user-module-base|UserModuleBase Drawing Methods]]
+- [UserModuleBase Class](user-module-base)
+- [UserModuleBase Drawing Methods](user-module-base)

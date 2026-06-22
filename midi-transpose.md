@@ -58,9 +58,9 @@ for (int i = 0; i < size; i++)
 
 ## Related Examples
 
-- [[data-multiply|DataMultiply]] — Simple data processing
-- [[audio-volume|AudioVolume]] — Audio stream processing
+- [DataMultiply](data-multiply) — Simple data processing
+- [AudioVolume](audio-volume) — Audio stream processing
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

@@ -185,7 +185,7 @@ virtual void onJobEnd();
 ```
 Called on the **main thread** after the job thread finishes. Collect results and update outputs here.
 
-> **Example:** See [[background-job|BackgroundJob]] for a complete background job implementation.
+> **Example:** See [BackgroundJob](background-job) for a complete background job implementation.
 
 ---
 
@@ -231,7 +231,7 @@ virtual void onAfterLoading();
 ```
 Called after the module is fully loaded and all chunks are restored.
 
-> **Examples:** See [[draw-trajectory-box|DrawTrajectoryBox]] and [[usine-chunks|UsineChunks]] for chunk system usage.
+> **Examples:** See [DrawTrajectoryBox](draw-trajectory-box) and [UsineChunks](usine-chunks) for chunk system usage.
 
 ---
 
@@ -265,7 +265,7 @@ virtual void onPaint();
 ```
 Draw the module canvas content. Use `sdkDraw*` and `sdkFill*` methods.
 
-> **Example:** See [[data-oscilloscope|DataOscilloscope]] for a graphics canvas implementation.
+> **Example:** See [DataOscilloscope](data-oscilloscope) for a graphics canvas implementation.
 
 ---
 
@@ -305,7 +305,7 @@ virtual void onMouseUpMulti(TShiftState Shift, UsineEventClass& touchPosX,
                              UsineEventClass& touchPosY, UsineEventClass& mouseBtn);
 ```
 
-> **Examples:** See [[draw-box|DrawBox]] and [[simple-pad|SimplePad]] for mouse interaction.
+> **Examples:** See [DrawBox](draw-box) and [SimplePad](simple-pad) for mouse interaction.
 
 ---
 
@@ -441,9 +441,9 @@ These non-virtual methods are available for use in `onPaint()`:
 
 ## Related Pages
 
-- [[usine-event-class|UsineEventClass]] — Event data manipulation
-- [[data-types|Data Types & Constants]] — Type definitions and enumerations
-- [[sdk-functions|SDK Functions]] — Global utility functions
-- [[module-architecture|Module Architecture]] — How modules are structured
-- [[utility-functions|Utility Functions]] — Color, geometry, math helpers
-- [[getting-started|Getting Started]] — Getting started with the SDK
+- [UsineEventClass](usine-event-class) — Event data manipulation
+- [Data Types & Constants](data-types) — Type definitions and enumerations
+- [SDK Functions](sdk-functions) — Global utility functions
+- [Module Architecture](module-architecture) — How modules are structured
+- [Utility Functions](utility-functions) — Color, geometry, math helpers
+- [Getting Started](getting-started) — Getting started with the SDK

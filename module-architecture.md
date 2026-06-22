@@ -4,15 +4,15 @@
 
 ## Overview
 
-A Usine user module is a C++ dynamic library (DLL/dylib) that Usine loads at runtime. Each module inherits from [[user-module-base|UserModuleBase]] and communicates with Usine through a well-defined callback system.
+A Usine user module is a C++ dynamic library (DLL/dylib) that Usine loads at runtime. Each module inherits from [UserModuleBase](user-module-base) and communicates with Usine through a well-defined callback system.
 
 ## Module Types
 
 | Type | Constant | Description | Examples |
 |------|----------|-------------|----------|
-| Simple | `mtSimple` | Data, audio, or MIDI processing (no canvas) | [[audio-volume|AudioVolume]], [[reverb|Reverb]] |
-| Control | `mtControl` | Module with a visual canvas for custom drawing | [[draw-box|DrawBox]], [[granulator|Granulator]] |
-| Video | `mtVideo` | Video frame processing module | [[video-dimmer|VideoDimmer]] |
+| Simple | `mtSimple` | Data, audio, or MIDI processing (no canvas) | [AudioVolume](audio-volume), [Reverb](reverb) |
+| Control | `mtControl` | Module with a visual canvas for custom drawing | [DrawBox](draw-box), [Granulator](granulator) |
+| Video | `mtVideo` | Video frame processing module | [VideoDimmer](video-dimmer) |
 | Device Audio | `mtDeviceAudio` | Audio device driver | — |
 | Device MIDI | `mtDeviceMidi` | MIDI device driver | — |
 | Device DMX | `mtDeviceDMX` | DMX lighting device | — |
@@ -21,7 +21,7 @@ A Usine user module is a C++ dynamic library (DLL/dylib) that Usine loads at run
 | Plugin Wrapper | `mtPluginWrapper` | VST/AU plugin wrapper | — |
 | Other | `mtOther` | Other module types | — |
 
-See [[data-types|Data Types]] for the full `TModuleType` enum.
+See [Data Types](data-types) for the full `TModuleType` enum.
 
 ## Module Lifecycle
 
@@ -73,11 +73,11 @@ void GetBrowserInfo(TModuleInfo* pModuleInfo);
 ```
 Called by Usine to populate the module browser. Set at minimum `Name` and `Description`.
 
-See [[getting-started|Getting Started]] for a complete minimal implementation.
+See [Getting Started](getting-started) for a complete minimal implementation.
 
 ## Data Flow: The Event System
 
-All data in Usine flows through **events** ([[usine-event-class|UsineEventClass]]). An event is essentially a typed array of `float` values that can represent:
+All data in Usine flows through **events** ([UsineEventClass](usine-event-class)). An event is essentially a typed array of `float` values that can represent:
 
 ```mermaid
 graph LR
@@ -110,10 +110,10 @@ graph LR
 
 - **Audio data** — samples in a block (size = block size)
 - **Data values** — single floats or arrays
-- **MIDI codes** — packed [[data-types|TUsineMidiCode]] messages
-- **Colors** — ARGB color values ([[data-types|TUsineColor]])
+- **MIDI codes** — packed [TUsineMidiCode](data-types) messages
+- **Colors** — ARGB color values ([TUsineColor](data-types))
 - **Text** — string data
-- **Pointers** — raw typed pointer data (see [[usine-pointers|UsinePointers]])
+- **Pointers** — raw typed pointer data (see [UsinePointers](usine-pointers))
 
 ### Event Binding
 
@@ -141,7 +141,7 @@ Once bound, Usine automatically populates input events and reads output events.
 
 ### Message Structure
 
-Callbacks receive a [[data-types|TUsineMessage]] with:
+Callbacks receive a [TUsineMessage](data-types) with:
 - `message` — always `MSG_CHANGE` for parameter changes
 - `wParam` — the `CallBackId` you assigned in `onGetParamInfo()`
 - `lParam` — message type (`MSG_CHANGE`, `MSG_CLICK`, `MSG_DBLCLICK`, etc.)
@@ -202,11 +202,11 @@ void onProcess() override
 
 Set `DontProcess = TRUE` in `onGetModuleInfo()` if your module doesn't need audio processing.
 
-**Examples:** [[audio-volume|AudioVolume]], [[reverb|Reverb]], [[ring-mod|RingMod]], [[granulator|Granulator]]
+**Examples:** [AudioVolume](audio-volume), [Reverb](reverb), [RingMod](ring-mod), [Granulator](granulator)
 
 ## Multi-Channel Audio
 
-Modules can support variable channel counts using the **audio query system** (see [[sdk-functions|sdkGetAudioQueryTitle]]):
+Modules can support variable channel counts using the **audio query system** (see [sdkGetAudioQueryTitle](sdk-functions)):
 
 ```cpp
 void onGetModuleInfo(TMasterInfo* pMasterInfo, TModuleInfo* pModuleInfo) override
@@ -223,7 +223,7 @@ int onGetNumberOfParams(int QIdx1, int QIdx2) override
 }
 ```
 
-**Examples:** [[audio-volume|AudioVolume]], [[ring-mod|RingMod]], [[reverb|Reverb]], [[granulator|Granulator]]
+**Examples:** [AudioVolume](audio-volume), [RingMod](ring-mod), [Reverb](reverb), [Granulator](granulator)
 
 ## Background Jobs
 
@@ -257,7 +257,7 @@ void onJobEnd() override { /* collect results, update UI */ }
 
 `onJobBegin` and `onJobProcess` run on a background thread. `onJobEnd` runs on the main thread.
 
-**Example:** [[background-job|BackgroundJob]]
+**Example:** [BackgroundJob](background-job)
 
 ## Chunk System (Persistence)
 
@@ -280,11 +280,11 @@ void onSetChunk(const void* chunk, int sizeInBytes, LongBool Preset) override
 }
 ```
 
-**Examples:** [[draw-trajectory-box|DrawTrajectoryBox]], [[simple-pad|SimplePad]], [[usine-chunks|UsineChunks]]
+**Examples:** [DrawTrajectoryBox](draw-trajectory-box), [SimplePad](simple-pad), [UsineChunks](usine-chunks)
 
 ## Settings Panel
 
-Add persistent settings via the Settings Panel (see [[data-types|Settings Tab Constants]]):
+Add persistent settings via the Settings Panel (see [Settings Tab Constants](data-types)):
 
 ```cpp
 void onCreateSettings() override
@@ -301,11 +301,11 @@ void onSettingsHasChanged() override
 }
 ```
 
-**Examples:** [[data-oscilloscope|DataOscilloscope]], [[draw-box|DrawBox]], [[simple-pad|SimplePad]]
+**Examples:** [DataOscilloscope](data-oscilloscope), [DrawBox](draw-box), [SimplePad](simple-pad)
 
 ## Custom Drawing (mtControl)
 
-Modules of type `mtControl` can draw on a canvas using the [[user-module-base|drawing utility methods]]:
+Modules of type `mtControl` can draw on a canvas using the [drawing utility methods](user-module-base):
 
 ```cpp
 void onPaint() override
@@ -321,7 +321,7 @@ void onMouseDown(TMouseButton Button, TShiftState Shift, float X, float Y) overr
 }
 ```
 
-**Examples:** [[draw-box|DrawBox]], [[draw-trajectory-box|DrawTrajectoryBox]], [[data-oscilloscope|DataOscilloscope]], [[simple-pad|SimplePad]]
+**Examples:** [DrawBox](draw-box), [DrawTrajectoryBox](draw-trajectory-box), [DataOscilloscope](data-oscilloscope), [SimplePad](simple-pad)
 
 ## Thread Safety
 
@@ -334,18 +334,18 @@ graph LR
     end
 ```
 
-- Use `std::atomic<>` for values shared between `onProcess()` and `onCallBack()` — see [[audio-volume|AudioVolume]]
-- Use `sdkCriticalSectionCreate/Lock/UnLock` for complex shared state — see [[multithreading|MultiThreading]]
-- Use `sdkSyncObjectCreate/Set/Wait` for thread synchronization — see [[ring-mod-multithread|RingModMultithread]]
+- Use `std::atomic<>` for values shared between `onProcess()` and `onCallBack()` — see [AudioVolume](audio-volume)
+- Use `sdkCriticalSectionCreate/Lock/UnLock` for complex shared state — see [MultiThreading](multithreading)
+- Use `sdkSyncObjectCreate/Set/Wait` for thread synchronization — see [RingModMultithread](ring-mod-multithread)
 - Never lock in `onProcess()` if it can be avoided
 
 ## Related Pages
 
-- [[user-module-base|UserModuleBase Class]] — Complete callback reference
-- [[usine-event-class|UsineEventClass]] — Event manipulation API
-- [[data-types|Data Types & Constants]] — All SDK types
-- [[sdk-functions|SDK Functions]] — Utility function reference
-- [[utility-functions|Utility Functions]] — Color, geometry, math helpers
-- [[getting-started|Getting Started]] — Your first module
-- [[writing-user-modules-windows|Windows Setup]] — Visual Studio configuration
-- [[writing-user-modules-macos|macOS Setup]] — Xcode configuration
+- [UserModuleBase Class](user-module-base) — Complete callback reference
+- [UsineEventClass](usine-event-class) — Event manipulation API
+- [Data Types & Constants](data-types) — All SDK types
+- [SDK Functions](sdk-functions) — Utility function reference
+- [Utility Functions](utility-functions) — Color, geometry, math helpers
+- [Getting Started](getting-started) — Your first module
+- [Windows Setup](writing-user-modules-windows) — Visual Studio configuration
+- [macOS Setup](writing-user-modules-macos) — Xcode configuration

@@ -499,10 +499,10 @@ flowchart LR
 
 ## Related Pages
 
-- [[module-architecture|Module Architecture]] — Lifecycle and data flow
-- [[user-module-base|UserModuleBase Class]] — Complete callback reference
-- [[usine-event-class|UsineEventClass]] — Event manipulation API
-- [[data-types|Data Types & Constants]] — All types and enums in detail
-- [[sdk-functions|SDK Functions]] — Global utility functions
-- [[utility-functions|Utility Functions]] — Color, geometry, math helpers
-- [[getting-started|Getting Started]] — Your first module
+- [Module Architecture](module-architecture) — Lifecycle and data flow
+- [UserModuleBase Class](user-module-base) — Complete callback reference
+- [UsineEventClass](usine-event-class) — Event manipulation API
+- [Data Types & Constants](data-types) — All types and enums in detail
+- [SDK Functions](sdk-functions) — Global utility functions
+- [Utility Functions](utility-functions) — Color, geometry, math helpers
+- [Getting Started](getting-started) — Your first module

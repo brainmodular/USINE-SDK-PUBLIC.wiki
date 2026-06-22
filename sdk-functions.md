@@ -17,7 +17,7 @@ Global utility functions available to all modules. These are inline wrappers aro
 | `sdkSyncObjectReset(TSyncObjectPtr)` | Reset the sync object |
 | `sdkSyncObjectWait(TSyncObjectPtr, UINT32 timeout)` | Wait for signal with timeout (ms) |
 
-> **Example:** See [[ring-mod-multithread|RingModMultithread]] for synchronization object usage.
+> **Example:** See [RingModMultithread](ring-mod-multithread) for synchronization object usage.
 
 ## Audio Channel Query
 
@@ -45,7 +45,7 @@ int onGetNumberOfParams(int QIdx1, int QIdx2) override
 }
 ```
 
-> **Example:** See [[audio-volume|AudioVolume]] for audio channel query usage.
+> **Example:** See [AudioVolume](audio-volume) for audio channel query usage.
 
 ---
 
@@ -74,7 +74,7 @@ sdkGlobalArraySetValueFloat(hash, 0, 42.0f);
 float val = sdkGlobalArrayGetValueFloat(hash, 0);  // 42.0
 ```
 
-> **Example:** See [[global-array|GlobalArray]] for global array usage.
+> **Example:** See [GlobalArray](global-array) for global array usage.
 
 ---
 
@@ -244,8 +244,8 @@ See [UsineEventClass](usine-event-class.md) for the modern equivalents.
 
 ## Related Pages
 
-- [[usine-event-class|UsineEventClass]] — Modern event manipulation
-- [[data-types|Data Types & Constants]] — Type definitions
-- [[utility-functions|Utility Functions]] — Color, geometry, math helpers
-- [[user-module-base|UserModuleBase Class]] — Module base class and callbacks
-- [[module-architecture|Module Architecture]] — How modules are structured
+- [UsineEventClass](usine-event-class) — Modern event manipulation
+- [Data Types & Constants](data-types) — Type definitions
+- [Utility Functions](utility-functions) — Color, geometry, math helpers
+- [UserModuleBase Class](user-module-base) — Module base class and callbacks
+- [Module Architecture](module-architecture) — How modules are structured

@@ -44,9 +44,9 @@ Delays each element of an input array by a per-element delay amount (in blocks).
 
 ## Related Examples
 
-- [[audio-volume|AudioVolume]] — Multi-channel audio processing
-- [[global-array|GlobalArray]] — Array data manipulation
+- [AudioVolume](audio-volume) — Multi-channel audio processing
+- [GlobalArray](global-array) — Array data manipulation
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

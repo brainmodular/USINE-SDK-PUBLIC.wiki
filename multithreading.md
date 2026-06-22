@@ -66,10 +66,10 @@ void processThread(void* pModule, TThreadPtr thread)
 
 ## Related Examples
 
-- [[ring-mod-multithread|RingModMultithread]] — Multi-threaded audio processing
-- [[background-job|BackgroundJob]] — Background task execution
+- [RingModMultithread](ring-mod-multithread) — Multi-threaded audio processing
+- [BackgroundJob](background-job) — Background task execution
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[sdk-functions|SDK Functions - Synchronization]]
+- [UserModuleBase Class](user-module-base)
+- [SDK Functions - Synchronization](sdk-functions)

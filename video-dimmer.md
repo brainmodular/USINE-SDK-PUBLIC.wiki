@@ -58,9 +58,9 @@ Processing happens in **`onProcessVideo`** (not `onProcess`):
 ## Related Examples
 
 This is the only video processing example in the SDK. For other module types, see:
-- [[audio-volume|AudioVolume]] — Audio processing
-- [[data-oscilloscope|DataOscilloscope]] — Custom visual rendering (mtControl)
+- [AudioVolume](audio-volume) — Audio processing
+- [DataOscilloscope](data-oscilloscope) — Custom visual rendering (mtControl)
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

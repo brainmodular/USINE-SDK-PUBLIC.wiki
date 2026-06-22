@@ -45,11 +45,11 @@ Draw and manipulate a rectangle on a canvas using mouse interaction. Supports zo
 
 ## Related Examples
 
-- [[draw-trajectory-box|DrawTrajectoryBox]] — Advanced drawing with curves
-- [[simple-pad|SimplePad]] — Multi-pad mouse interaction
-- [[data-oscilloscope|DataOscilloscope]] — Custom drawing with path API
+- [DrawTrajectoryBox](draw-trajectory-box) — Advanced drawing with curves
+- [SimplePad](simple-pad) — Multi-pad mouse interaction
+- [DataOscilloscope](data-oscilloscope) — Custom drawing with path API
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[user-module-base|UserModuleBase Drawing Methods]]
+- [UserModuleBase Class](user-module-base)
+- [UserModuleBase Drawing Methods](user-module-base)

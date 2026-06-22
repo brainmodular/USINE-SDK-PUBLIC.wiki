@@ -144,7 +144,7 @@ struct TUsineFrame {
 };
 ```
 
-> **Example:** See [[video-dimmer|VideoDimmer]] for `TUsineFrame` and `TUsinePixel` usage.
+> **Example:** See [VideoDimmer](video-dimmer) for `TUsineFrame` and `TUsinePixel` usage.
 
 ### TUsineILDAPoint
 ILDA laser point.
@@ -166,7 +166,7 @@ struct TUsineMidiCode {
 };
 ```
 
-> **Example:** See [[midi-transpose|MidiTranspose]] for MIDI code usage.
+> **Example:** See [MidiTranspose](midi-transpose) for MIDI code usage.
 
 ### TUsineMessage
 Internal message structure for callbacks.
@@ -252,7 +252,7 @@ Parameter types determine how a parameter appears and behaves.
 | `ptCardinalHexa` | Hexadecimal value |
 | `ptOther` | Other parameter type |
 
-> See [[user-module-base|UserModuleBase]] for how to use `TParamType` in `onGetParamInfo`.
+> See [UserModuleBase](user-module-base) for how to use `TParamType` in `onGetParamInfo`.
 
 ### TScale
 Parameter value scaling.
@@ -529,8 +529,8 @@ For `TShiftState` in mouse callbacks:
 
 ## Related Pages
 
-- [[usine-event-class|UsineEventClass]] — Event data manipulation
-- [[sdk-functions|SDK Functions]] — Utility functions
-- [[utility-functions|Utility Functions]] — Color, geometry, math helpers
-- [[user-module-base|UserModuleBase Class]] — Module base class
-- [[module-architecture|Module Architecture]] — How modules are structured
+- [UsineEventClass](usine-event-class) — Event data manipulation
+- [SDK Functions](sdk-functions) — Utility functions
+- [Utility Functions](utility-functions) — Color, geometry, math helpers
+- [UserModuleBase Class](user-module-base) — Module base class
+- [Module Architecture](module-architecture) — How modules are structured

@@ -7,7 +7,7 @@ SDK version history and changelog.
 
 ## SDK 702002 — Hollyhock 7 (Current)
 
-- Background job system ([[background-job|BackgroundJob]]) with lifecycle hooks (`startJob()`, `onJobBegin`, `onJobProcess`, `onJobEnd`)
+- Background job system ([BackgroundJob](background-job)) with lifecycle hooks (`startJob()`, `onJobBegin`, `onJobProcess`, `onJobEnd`)
 - Updated examples with modern C++ practices
 - Job management handled by SDK for the user
 
@@ -23,7 +23,7 @@ SDK version history and changelog.
 
 ## HH6-240731 — 2024/07/31
 
-- **Major:** Added `UsineEventClass` wrapper class ([[usine-event-class|UsineEventClass]]) — modern C++ interface for event manipulation
+- **Major:** Added `UsineEventClass` wrapper class ([UsineEventClass](usine-event-class)) — modern C++ interface for event manipulation
 - Deprecated all `sdk*Evt*` functions in favor of `UsineEventClass` methods
 - Reformatted and cleaned up all SDK header files
 - Updated all examples to use `UsineEventClass`
@@ -31,7 +31,7 @@ SDK version history and changelog.
 ## HH6-240115 — 2024/01/28
 
 - **Major refactoring** of SDK architecture
-- Added Global Array functions ([[global-array|GlobalArray]]) (`sdkGlobalArrayGetHash`, `sdkGlobalArraySetValue*`, `sdkGlobalArrayGetValue*`)
+- Added Global Array functions ([GlobalArray](global-array)) (`sdkGlobalArrayGetHash`, `sdkGlobalArraySetValue*`, `sdkGlobalArrayGetValue*`)
 - Added Usine Object functions (`sdkUsineObjectSet*`, `sdkUsineObjectGet*`, `sdkUsineObjectFind`, etc.)
 - Added Chunk system functions (`sdkGetChunk`, `sdkChunkOperation`, `sdkChunkSubscribe`)
 - New examples: GlobalArray, UsineObjects, UsineChunks, UsinePointers, BackgroundJob
@@ -56,5 +56,5 @@ SDK version history and changelog.
 
 ## Related Pages
 
-- [[getting-started|Getting Started]]
-- [[module-architecture|Module Architecture]]
+- [Getting Started](getting-started)
+- [Module Architecture](module-architecture)

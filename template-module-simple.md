@@ -70,9 +70,9 @@ void TemplateModuleSimple::computePeriod()
 
 ## Related Examples
 
-- [[template-module|TemplateModule]] — Full template with all callback stubs
-- [[data-multiply|DataMultiply]] — Another simple data processing example
+- [TemplateModule](template-module) — Full template with all callback stubs
+- [DataMultiply](data-multiply) — Another simple data processing example
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

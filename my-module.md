@@ -12,7 +12,7 @@
 
 ## Description
 
-A very simple module that converts a frequency (Hz) to its corresponding period (ms). Functionally identical to [[template-module-simple|TemplateModuleSimple]] but uses an older callback pattern (parameter index instead of callback IDs).
+A very simple module that converts a frequency (Hz) to its corresponding period (ms). Functionally identical to [TemplateModuleSimple](template-module-simple) but uses an older callback pattern (parameter index instead of callback IDs).
 
 ## Parameters
 
@@ -34,7 +34,7 @@ This example uses the **old-style callback pattern** where `wParam` is the param
 if (Message->wParam == 0)  // parameter index — legacy pattern
 ```
 
-The modern recommended pattern uses named callback IDs (see [[template-module-simple|TemplateModuleSimple]]).
+The modern recommended pattern uses named callback IDs (see [TemplateModuleSimple](template-module-simple)).
 
 ## SDK Callbacks Used
 
@@ -42,9 +42,9 @@ The modern recommended pattern uses named callback IDs (see [[template-module-si
 
 ## Related Examples
 
-- [[template-module-simple|TemplateModuleSimple]] — Same logic with modern callback IDs
-- [[data-multiply|DataMultiply]] — Another simple data module
+- [TemplateModuleSimple](template-module-simple) — Same logic with modern callback IDs
+- [DataMultiply](data-multiply) — Another simple data module
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

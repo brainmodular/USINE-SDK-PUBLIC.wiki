@@ -45,10 +45,10 @@ Records incoming data values and plays them back in a loop with a visual wavefor
 
 ## Related Examples
 
-- [[data-oscilloscope|DataOscilloscope]] — Real-time scrolling waveform
-- [[simple-pad|SimplePad]] — Another interactive control module
+- [DataOscilloscope](data-oscilloscope) — Real-time scrolling waveform
+- [SimplePad](simple-pad) — Another interactive control module
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[user-module-base|UserModuleBase Drawing Methods]]
+- [UserModuleBase Class](user-module-base)
+- [UserModuleBase Drawing Methods](user-module-base)

@@ -5,62 +5,57 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 ## Quick Navigation
 
 ### Getting Started
-- [[getting-started|Getting Started]] — Overview of the SDK, prerequisites, and your first module
-- [[writing-user-modules-windows|Writing User Modules on Windows]] — Step-by-step Visual Studio setup
-- [[writing-user-modules-macos|Writing User Modules on macOS]] — Step-by-step Xcode setup
+- [Getting Started](getting-started) — Overview of the SDK, prerequisites, and your first module
+- [Writing User Modules on Windows](writing-user-modules-windows) — Step-by-step Visual Studio setup
+- [Writing User Modules on macOS](writing-user-modules-macos) — Step-by-step Xcode setup
 
 ### Architecture & Reference
-- [[class-diagram|SDK Class Diagram]] — Complete Mermaid class diagram of the SDK
-- [[module-architecture|Module Architecture]] — How modules work, lifecycle, and data flow
-- [[user-module-base|UserModuleBase Class]] — The base class every module inherits from
-- [[usine-event-class|UsineEventClass]] — The main data container class
-- [[data-types|Data Types & Constants]] — All SDK types, structs, enums, and constants
-- [[sdk-functions|SDK Functions]] — Global utility functions (audio, threads, files, etc.)
-- [[utility-functions|Utility Functions]] — Color, geometry, and numeric helpers
-- [[release-notes|Release Notes]] — SDK version history
+- [SDK Class Diagram](class-diagram) — Complete Mermaid class diagram of the SDK
+- [Module Architecture](module-architecture) — How modules work, lifecycle, and data flow
+- [UserModuleBase Class](user-module-base) — The base class every module inherits from
+- [UsineEventClass](usine-event-class) — The main data container class
+- [Data Types & Constants](data-types) — All SDK types, structs, enums, and constants
+- [SDK Functions](sdk-functions) — Global utility functions (audio, threads, files, etc.)
+- [Utility Functions](utility-functions) — Color, geometry, and numeric helpers
+- [Release Notes](release-notes) — SDK version history
 
 ### Examples
 
 #### Templates
-- [[template-module-simple|TemplateModuleSimple]] — Minimal starting template
-- [[template-module|TemplateModule]] — Full template with all callback stubs
-- [[my-module|MyModule]] — Simple frequency-to-period converter
+- [TemplateModuleSimple](template-module-simple) — Minimal starting template
+- [TemplateModule](template-module) — Full template with all callback stubs
+- [MyModule](my-module) — Simple frequency-to-period converter
 
 #### Audio Processing
-- [[audio-volume|AudioVolume]] — Multi-channel gain control with mute
-- [[ring-mod|RingMod]] — Ring modulator effect
-- [[ring-mod-multithread|RingModMultithread]] — Ring modulator with parallel threading
-- [[reverb|Reverb]] — Freeverb-based reverb processor
-- [[granulator|Granulator]] — Granular synthesis engine
-- [[array-delay|ArrayDelay]] — Per-channel array delay line
+- [AudioVolume](audio-volume) — Multi-channel gain control with mute
+- [RingMod](ring-mod) — Ring modulator effect
+- [RingModMultithread](ring-mod-multithread) — Ring modulator with parallel threading
+- [Reverb](reverb) — Freeverb-based reverb processor
+- [Granulator](granulator) — Granular synthesis engine
+- [ArrayDelay](array-delay) — Per-channel array delay line
 
 #### Data & MIDI Processing
-- [[data-multiply|DataMultiply]] — Simple data multiplication
-- [[data-sampler|DataSampler]] — Data recording and playback
-- [[midi-transpose|MidiTranspose]] — MIDI note transposition
+- [DataMultiply](data-multiply) — Simple data multiplication
+- [DataSampler](data-sampler) — Data recording and playback
+- [MidiTranspose](midi-transpose) — MIDI note transposition
 
 #### Graphics & Visualization
-- [[data-oscilloscope|DataOscilloscope]] — Scrolling waveform display
-- [[draw-box|DrawBox]] — Interactive rectangle drawing
-- [[draw-trajectory-box|DrawTrajectoryBox]] — Trajectory drawing with bezier curves
-- [[simple-pad|SimplePad]] — Multi-pad XY controller
-- [[video-dimmer|VideoDimmer]] — Video frame processing
+- [DataOscilloscope](data-oscilloscope) — Scrolling waveform display
+- [DrawBox](draw-box) — Interactive rectangle drawing
+- [DrawTrajectoryBox](draw-trajectory-box) — Trajectory drawing with bezier curves
+- [SimplePad](simple-pad) — Multi-pad XY controller
+- [VideoDimmer](video-dimmer) — Video frame processing
 
 #### System & Advanced
-- [[background-job|BackgroundJob]] — Asynchronous background tasks
-- [[multithreading|MultiThreading]] — Thread creation and synchronization
-- [[global-array|GlobalArray]] — Shared global array manipulation
-- [[usine-chunks|UsineChunks]] — Chunk-based data persistence
-- [[usine-objects|UsineObjects]] — Remote object access API
-- [[usine-pointers|UsinePointers]] — Raw pointer data passing
+- [BackgroundJob](background-job) — Asynchronous background tasks
+- [MultiThreading](multithreading) — Thread creation and synchronization
+- [GlobalArray](global-array) — Shared global array manipulation
+- [UsineChunks](usine-chunks) — Chunk-based data persistence
+- [UsineObjects](usine-objects) — Remote object access API
+- [UsinePointers](usine-pointers) — Raw pointer data passing
 
 ---
 
 **SDK Version:** 702002 (Hollyhock 7)  
 **License:** MIT  
 **Copyright:** BrainModular / Adamson
-
-[//begin]: # "Autogenerated link references for markdown compatibility"
-[getting-started]: getting-started.md "Getting Started"
-[release-notes]: release-notes.md "Release Notes"
-[//end]: # "Autogenerated link references"

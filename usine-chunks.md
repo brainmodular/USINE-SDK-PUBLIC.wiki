@@ -70,10 +70,10 @@ sdkChunkUnSubscribeAll();
 
 ## Related Examples
 
-- [[global-array|GlobalArray]] — Simpler cross-module data sharing
-- [[usine-objects|UsineObjects]] — Remote object access
-- [[draw-trajectory-box|DrawTrajectoryBox]] — Module-local chunk persistence
+- [GlobalArray](global-array) — Simpler cross-module data sharing
+- [UsineObjects](usine-objects) — Remote object access
+- [DrawTrajectoryBox](draw-trajectory-box) — Module-local chunk persistence
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
+- [UserModuleBase Class](user-module-base)

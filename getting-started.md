@@ -152,7 +152,7 @@ Copy the built file to your Usine user modules folder, restart Usine, and find y
 
 ## Next Steps
 
-- Read the platform-specific setup guides: [[writing-user-modules-windows|Windows]] | [[writing-user-modules-macos|macOS]]
-- Explore the [[module-architecture|Module Architecture]] to understand the full lifecycle
-- Browse the [[Home|Examples]] for working code demonstrations
-- Check the [[user-module-base|UserModuleBase reference]] for all available callbacks
+- Read the platform-specific setup guides: [Windows](writing-user-modules-windows) | [macOS](writing-user-modules-macos)
+- Explore the [Module Architecture](module-architecture) to understand the full lifecycle
+- Browse the [Examples](Home) for working code demonstrations
+- Check the [UserModuleBase reference](user-module-base) for all available callbacks

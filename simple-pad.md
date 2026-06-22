@@ -46,11 +46,11 @@ An interactive multi-pad XY controller. Drag 4 pads on a 2D canvas and output th
 
 ## Related Examples
 
-- [[draw-box|DrawBox]] — Simpler mouse interaction
-- [[draw-trajectory-box|DrawTrajectoryBox]] — Advanced path drawing with chunks
-- [[granulator|Granulator]] — Another module with automation recording
+- [DrawBox](draw-box) — Simpler mouse interaction
+- [DrawTrajectoryBox](draw-trajectory-box) — Advanced path drawing with chunks
+- [Granulator](granulator) — Another module with automation recording
 
 ### SDK Reference
 
-- [[user-module-base|UserModuleBase Class]]
-- [[user-module-base|UserModuleBase Drawing Methods]]
+- [UserModuleBase Class](user-module-base)
+- [UserModuleBase Drawing Methods](user-module-base)

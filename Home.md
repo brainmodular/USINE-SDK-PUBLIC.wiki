@@ -12,6 +12,7 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 ### Architecture & Reference
 - [SDK Class Diagram](class-diagram) — Complete Mermaid class diagram of the SDK
 - [Module Architecture](module-architecture) — How modules work, lifecycle, and data flow
+- [Module Conventions](module-conventions) — Files, naming, errors and style followed by every example
 - [UserModuleBase Class](user-module-base) — The base class every module inherits from
 - [UsineEventClass](usine-event-class) — The main data container class
 - [Data Types & Constants](data-types) — All SDK types, structs, enums, and constants
@@ -22,9 +23,7 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 ### Examples
 
 #### Templates
-- [TemplateModuleSimple](template-module-simple) — Minimal starting template
 - [TemplateModule](template-module) — Full template with all callback stubs
-- [MyModule](my-module) — Simple frequency-to-period converter
 
 #### Audio Processing
 - [AudioVolume](audio-volume) — Multi-channel gain control with mute
@@ -32,7 +31,7 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 - [RingModMultithread](ring-mod-multithread) — Ring modulator with parallel threading
 - [Reverb](reverb) — Freeverb-based reverb processor
 - [Granulator](granulator) — Granular synthesis engine
-- [ArrayDelay](array-delay) — Per-channel array delay line
+- [ArrayDelay](array-delay) — Per-element array delay line
 
 #### Data & MIDI Processing
 - [DataMultiply](data-multiply) — Simple data multiplication
@@ -41,6 +40,7 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 
 #### Graphics & Visualization
 - [DataOscilloscope](data-oscilloscope) — Scrolling waveform display
+- [DragAndDrop](drag-and-drop) — Files dropped on the panel
 - [DrawBox](draw-box) — Interactive rectangle drawing
 - [DrawTrajectoryBox](draw-trajectory-box) — Trajectory drawing with bezier curves
 - [SimplePad](simple-pad) — Multi-pad XY controller
@@ -53,9 +53,10 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 - [UsineChunks](usine-chunks) — Chunk-based data persistence
 - [UsineObjects](usine-objects) — Remote object access API
 - [UsinePointers](usine-pointers) — Raw pointer data passing
+- [ErrorHandling](error-handling) — Registered errors, warnings and infos with verbosity filtering
 
 ---
 
-**SDK Version:** 702002 (Hollyhock 7)  
+**SDK Version:** 703003 (Hollyhock 7)  
 **License:** MIT  
 **Copyright:** BrainModular / Adamson

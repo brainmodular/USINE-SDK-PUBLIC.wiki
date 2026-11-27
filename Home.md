@@ -18,7 +18,7 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 - [Data Types & Constants](data-types) — All SDK types, structs, enums, and constants
 - [SDK Functions](sdk-functions) — Global utility functions (audio, threads, files, etc.)
 - [Utility Functions](utility-functions) — Color, geometry, and numeric helpers
-- [Release Notes](release-notes) — SDK version history
+- [Release Notes](https://github.com/brainmodular/USINE-SDK-PUBLIC/blob/master/RELEASENOTES.md) — SDK version history
 
 ### Examples
 
@@ -57,6 +57,6 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 
 ---
 
-**SDK Version:** 703003 (Hollyhock 7)  
+**SDK Version:** 703008 (Hollyhock 7)  
 **License:** MIT  
 **Copyright:** BrainModular / Adamson

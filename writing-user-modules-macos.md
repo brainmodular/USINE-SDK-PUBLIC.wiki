@@ -216,7 +216,7 @@ Set `VALID_ARCHS` to `arm64`:
 ## Next Steps
 
 - Write your module code — see [Getting Started](getting-started) for a minimal example
-- Study the [Examples](Home) for working demonstrations
+- Study the [Examples](Home#examples) for working demonstrations
 - Read [Module Architecture](module-architecture) for the full lifecycle
 - Check [UserModuleBase](user-module-base) for all available callbacks
 

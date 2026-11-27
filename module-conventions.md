@@ -22,7 +22,7 @@ Helper classes go in their own files (see `Grain.h` in [Granulator](granulator) 
 The file is organized in this order:
 
 1. the module constants `MODULE_NAME`, `MODULE_DESC` and `MODULE_VERSION`
-2. the messages raised with `sdkRaiseError`
+2. the messages raised with `sdkReport`
 3. the callback ids
 4. the `TParamInfo` of each parameter
 
@@ -37,11 +37,11 @@ constexpr AnsiCharPtr UserModuleBase::MODULE_NAME    = "my module";
 constexpr AnsiCharPtr UserModuleBase::MODULE_DESC    = "converts a frequency to a period (sdk example)";
 constexpr AnsiCharPtr UserModuleBase::MODULE_VERSION = "1.0";
 
-inline const int WARNING_NEGATIVE_FREQUENCY = RegisterError(Level::Warn, "the frequency must be positive, got: ");
+inline const int WARNING_NEGATIVE_FREQUENCY USINE_MODULE_LOCAL = registerReport(UReportLevel::Warn, "the frequency must be positive, got: ");
 
 constexpr NativeInt FREQUENCY_FDR_CBID = 0x001900F0;
 
-inline constexpr TParamInfo frequencyFdrInParamInfo {
+constexpr TParamInfo frequencyFdrInParamInfo {
 	.ParamType    = ptDataFader,
 	.Caption      = "freq",
 	.IsInput      = TRUE,
@@ -55,6 +55,10 @@ inline constexpr TParamInfo frequencyFdrInParamInfo {
 ```
 
 > **Important:** `ModuleDefinition.h` defines the `MODULE_*` constants, so it must be included by **one** `.cpp` only, the one that holds `CreateModule`. Include it after the module header.
+
+> **`USINE_MODULE_LOCAL` on the report constants.** `registerReport` returns an index in the report registry of the module. An `inline const int` with a dynamic initializer is a weak definition, and macOS and Linux unify the weak definitions of the whole process: two modules using the same constant name (`ERROR_LOCK`, `ERROR_INVALID_CHUNK`, …) would share one index while each keeps its own registry, and the messages of the second module would be silently dropped. `USINE_MODULE_LOCAL` (hidden visibility, empty on Windows) keeps the constant private to the module, like the `MODULE_*` constants.
+
+> **`constexpr TParamInfo`, never `inline constexpr`.** A `constexpr` variable at namespace scope has internal linkage: each module keeps its own copy of its `TParamInfo`, with no `USINE_MODULE_LOCAL`. Declared `inline`, a `TParamInfo` becomes a weak symbol that a module built without hidden visibility exports, and on macOS dyld gives every module the definition of the first module loaded that uses the same name. [DrawBox](draw-box) and [SimplePad](simple-pad) both have a `randomizeBtnInParamInfo`: with `inline`, when DrawBox is loaded first, SimplePad creates its button with the caption, callback type and callback id of DrawBox, and its `onCallBack` never recognizes the id. Build the modules with hidden visibility on macOS and Linux as well, so that they export only the functions marked `USINE_MODULE_EXPORT` (see [Writing User Modules on macOS](writing-user-modules-macos)).
 
 A module without parameters keeps only the module constants in `ModuleDefinition.h` (see [DragAndDrop](drag-and-drop)). When a `TParamInfo` needs a constant of the class, `ModuleDefinition.h` includes the module header (`MAXPOINTS` in [DrawTrajectoryBox](draw-trajectory-box)).
 
@@ -85,9 +89,9 @@ A `UsineEventClass` member bound to a parameter is named `<what><Type><In|Out>` 
 | `Fdr` | `ptDataFader`, `ptGainFader`, `ptMidiNoteFader`, `ptDataField`, `ptDataFieldBounded` | `gainFdrIn`, `outFdrOut` |
 | `Sw` | `ptSwitch`, `ptLeftLed`, `ptRightLed`, `ptTriggerLed` | `muteSwIn`, `grainStartSwOut` |
 | `Btn` | `ptButton` | `startBtnIn` |
-| `Lbox` | `ptListBox` | `grainModeLboxIn` |
+| `Lbox` | `ptComboBox` | `grainModeLboxIn` |
 | `Arr` | `ptArray` | `delayArrIn`, `posXArrOut` |
-| `Txt` | `ptText` | `verbosityTxtIn` |
+| `Txt` | `ptText` | `exampleTxtIn`, `setCommaTxtIn` |
 | `Col` | `ptColor` | `boxColIn` |
 | `Audio` | `ptAudio` | `modAudioIn` |
 | `Midi` | `ptMidi` | `midiIn` |
@@ -111,7 +115,7 @@ A `UsineEventClass` member bound to a parameter is named `<what><Type><In|Out>` 
 
 A callback id keeps the direction when it is needed: to tell an input from an output of the same name (`COORDS_ARR_IN_CBID` and `COORDS_ARR_OUT_CBID` in [DrawTrajectoryBox](draw-trajectory-box)), or when the name is the type alone (`PTR_IN_CBID` for `ptrIn`).
 
-A callback id shared by several parameters, or that is not a parameter (a chunk subscription, a notification the module sends to itself), is named after what it triggers and documented with a comment: `INPUT_FDR_CBID` in [DataMultiply](data-multiply), `AGG_BUFFER_CBID` in [DataSampler](data-sampler). A contextual menu command reuses the callback id of the matching button (`RESET_BTN_CBID`).
+A callback id shared by several parameters, or that is not a parameter (a chunk subscription, a notification the module sends to itself), is named after what it triggers and documented with a comment: `INPUT_FDR_CBID` in [DataMultiply](data-multiply), `NEXT_CHUNK_CBID` in [DataSampler](data-sampler). A contextual menu command reuses the callback id of the matching button (`RESET_BTN_CBID`).
 
 ### Module name and description
 
@@ -170,21 +174,21 @@ A contextual menu command created with `sdkAddCommand` calls `onCallBack` with i
 
 ## Errors, Warnings and Infos
 
-Modules never call `sdkTraceChar`, `sdkTraceErrorChar` or `sdkTraceWarningChar` directly. Each message is registered once in `ModuleDefinition.h`, and raised with `sdkRaiseError`:
+Modules never call `sdkTraceChar`, `sdkTraceErrorChar` or `sdkTraceWarningChar` directly. Each message is registered once in `ModuleDefinition.h`, and raised with `sdkReport`:
 
 ```cpp
 // ModuleDefinition.h
-inline const int ERROR_INVALID_CHUNK = RegisterError(Level::Error, "invalid saved data, it was not restored");
+inline const int ERROR_INVALID_CHUNK USINE_MODULE_LOCAL = registerReport(UReportLevel::Error, "invalid saved data, it was not restored");
 
 // MyModule.cpp
 if (sizeInBytes < static_cast<int>(sizeof(data)))
 {
-	sdkRaiseError(ERROR_INVALID_CHUNK);
+	sdkReport(ERROR_INVALID_CHUNK);
 	return;
 }
 ```
 
-The user can then filter the messages of the module with its verbosity level. The trace already starts with the module name, so the messages don't repeat it. A message ending with `": "` is meant to receive an extra text: `sdkRaiseError(WARNING_UNKNOWN_VERBOSITY, verbosityLevel)`.
+The user can then filter the messages of each instance with its `verbosity level` combo box, added by the SDK. The trace already starts with the module name, so the messages don't repeat it. A message ending with `": "` is meant to receive an extra text: `sdkReport(WARNING_CHUNK_DESTROYED, CHUNK_NAME)`.
 
 Raise a message where something goes wrong and the module can't do what the user asked: invalid data from a file, a value out of range, a failed SDK call. Avoid raising on every bloc: raise once when the problem appears (see `grainOverlapWarned` in [Granulator](granulator)).
 

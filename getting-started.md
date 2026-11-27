@@ -15,7 +15,7 @@ USINE-SDK-PRIVATE/
 │   ├── UserDefinitions.h   # Master include file
 │   ├── UserModule.h        # Base class for all modules
 │   ├── UserModule.cpp      # Base class implementation
-│   ├── UserError.h         # Errors, warnings and infos (sdkRaiseError)
+│   ├── UserError.h         # Errors, warnings and infos (sdkReport)
 │   ├── UsineDefinitions.h  # Data types, constants, enums
 │   ├── UsineEventClass.h   # Event data container class
 │   ├── UsineFunctions.h    # SDK utility functions
@@ -57,7 +57,7 @@ constexpr AnsiCharPtr UserModuleBase::MODULE_VERSION = "1.0";
 
 constexpr NativeInt FREQUENCY_FDR_CBID = 0x001900F0;
 
-inline constexpr TParamInfo frequencyFdrInParamInfo {
+constexpr TParamInfo frequencyFdrInParamInfo {
 	.ParamType    = ptDataFader,
 	.Caption      = "freq",
 	.IsInput      = TRUE,
@@ -71,7 +71,7 @@ inline constexpr TParamInfo frequencyFdrInParamInfo {
 	.CallBackId   = FREQUENCY_FDR_CBID
 };
 
-inline constexpr TParamInfo periodFdrOutParamInfo {
+constexpr TParamInfo periodFdrOutParamInfo {
 	.ParamType    = ptDataFader,
 	.Caption      = "period",
 	.IsInput      = FALSE,
@@ -88,6 +88,8 @@ inline constexpr TParamInfo periodFdrOutParamInfo {
 Each parameter with a callback has its own `CallBackId`: Usine gives it back to `onCallBack` when the parameter changes.
 
 A `TParamInfo` only lists the fields that matter, in their declaration order: the others keep their default value (`MaxValue` 1, `CallBackType` `ctNormal`, `CallBackId` -1, `IsVisibleByDefault` `TRUE`, everything else 0, `FALSE` or `nullptr`). A parameter without callback says so with `.CallBackType = ctNone`.
+
+The `TParamInfo` are `constexpr`, never `inline`: each module keeps its own copy, even when another module loaded by Usine uses the same names (see [Module Conventions](module-conventions)).
 
 The names follow the naming of the [Module Conventions](module-conventions): what the parameter is, its type and its direction (`frequencyFdrIn`, `periodFdrOut`).
 
@@ -188,7 +190,7 @@ void MyModule::computePeriod()
 }
 ```
 
-To report a problem to the user, register a message in `ModuleDefinition.h` and raise it with `sdkRaiseError`, see [ErrorHandling](error-handling).
+To report a problem to the user, register a message in `ModuleDefinition.h` and raise it with `sdkReport`, see [ErrorHandling](error-handling).
 
 ### 7. Build and Deploy
 

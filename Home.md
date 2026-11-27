@@ -47,7 +47,7 @@ Welcome to the **Usine Hollyhock SDK** documentation wiki. This SDK allows you t
 - [VideoDimmer](video-dimmer) — Video frame processing
 
 #### System & Advanced
-- [BackgroundJob](background-job) — Asynchronous background tasks
+- [BackgroundJob](background-job) — Background job on its own thread
 - [MultiThreading](multithreading) — Thread creation and synchronization
 - [GlobalArray](global-array) — Shared global array manipulation
 - [UsineChunks](usine-chunks) — Chunk-based data persistence

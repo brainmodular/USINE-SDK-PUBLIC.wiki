@@ -8,7 +8,7 @@
 | **Module Name** | `multithreading` |
 | **Type** | `mtSimple` |
 | **Color** | `clDataModuleColor` |
-| **Version** | 1.0 |
+| **Version** | 1.261125 |
 | **Source** | `examples/MultiThreading/` |
 
 ## Description
@@ -32,7 +32,7 @@ void MultiThreading::processThread1(void* pModule, TThreadPtr pThread)
 {
 	MultiThreading* module = static_cast<MultiThreading*>(pModule);
 	module->sdkCriticalSectionLock(module->criticalSection);
-	sdkRaiseError(INFO_THREAD_1);
+	module->sdkReport(INFO_THREAD_1);   // static function: through the instance
 	module->sdkCriticalSectionUnLock(module->criticalSection);
 }
 ```
@@ -59,7 +59,7 @@ void MultiThreading::processThread1(void* pModule, TThreadPtr pThread)
 ## Related Examples
 
 - [RingModMultithread](ring-mod-multithread) — Multi-threaded audio processing
-- [BackgroundJob](background-job) — Background task execution
+- [BackgroundJob](background-job) — Background job execution
 
 ### SDK Reference
 

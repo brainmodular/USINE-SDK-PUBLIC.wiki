@@ -24,6 +24,8 @@ constexpr AnsiCharPtr UserModuleBase::MODULE_VERSION = "1.0";
 
 The SDK uses them to fill `Name`, `Description` and `Version` of `TModuleInfo`: in `GetBrowserInfo`, which the SDK implements, and before calling `onGetModuleInfo`. The module doesn't set these fields itself. The Usine trace also shows `MODULE_NAME` in front of the messages of the module.
 
+The three constants are declared `USINE_MODULE_LOCAL` (hidden visibility on macOS and Linux, nothing on Windows). A `constexpr` static data member is an inline variable, hence a weak symbol, and the dynamic linker unifies the weak definitions of the whole process: without the attribute, `GetBrowserInfo` — compiled in `UserModule.cpp`, another translation unit of the same library — binds to the copy of the first module loaded, and every module reports its name, description and version.
+
 ---
 
 ## Module Description and Parameters
@@ -99,10 +101,10 @@ void AudioVolume::onCreateParameters(TMasterInfo* pMasterInfo, TModuleInfo* pMod
 }
 ```
 
-The `TParamInfo` are `inline constexpr` structures written with designated initializers in `ModuleDefinition.h`. The fields must follow their declaration order, the ones left out keep their default value:
+The `TParamInfo` are `constexpr` structures written with designated initializers in `ModuleDefinition.h`, never `inline`: each module must keep its own copy (see [Module Conventions](module-conventions)). The fields must follow their declaration order, the ones left out keep their default value:
 
 ```cpp
-inline constexpr TParamInfo gainFdrInParamInfo {
+constexpr TParamInfo gainFdrInParamInfo {
 	.ParamType        = ptGainFader,
 	.Caption          = "gain",
 	.IsInput          = TRUE,
@@ -129,7 +131,7 @@ inline constexpr TParamInfo gainFdrInParamInfo {
 | `DefaultValue` | `TPrecision` | `0` | Default value |
 | `Symbol` | `AnsiCharPtr` | `nullptr` | Unit symbol (e.g., "Hz", "dB") |
 | `Format` | `AnsiCharPtr` | `nullptr` | Display format (e.g., "%.2f") |
-| `ListBoxStrings` | `AnsiCharPtr` | `nullptr` | Comma-text for `ptListBox` |
+| `ComboBoxStrings` | `AnsiCharPtr` | `nullptr` | Comma-text for `ptComboBox` |
 | `TextValue` | `AnsiCharPtr` | `nullptr` | Default text for `ptText` |
 | `ReadOnly` | `LongBool` | `FALSE` | `TRUE` for output-only parameters |
 | `CallBackType` | `TFastCallBackType` | `ctNormal` | `ctNormal`, `ctImmediate`, `ctAsynchronous`, `cttVideo`, `cbtRealTime`, `cbtGraphic`, `cbtNetwork`, `ctNone` |
@@ -231,6 +233,61 @@ virtual void onProcessVideo();
 ```
 Called by the video thread for `mtVideo` modules. Use `sdkGetInputFrame()` and `sdkSetOutputFrame()` here.
 
+### Video frames
+
+A `TUsineFrame` and its `Pixels` are valid only during the call of `onProcessVideo` that obtained them, unless the frame is permanent.
+
+- **Input frames** (`sdkGetInputFrame`) and **frames that are not permanent** (`sdkGetNewFrame` with `permanent = FALSE`) belong to the frame pool of Usine. Once `onProcessVideo` has returned, Usine hands the frame to other modules, which overwrite its pixels. When the frame has stayed unused for a few seconds, Usine gives its pixels back to the system: `Pixels` then points to memory that no longer exists, and reading or writing it crashes Usine. Never keep such a frame, or its `Pixels` pointer, for a later call of `onProcessVideo`, for `onProcess`, `onPaint` (`sdkBitBlit`) or another thread.
+- **To keep a picture from one call to the next** (the previous frame, a delay, a freeze), copy it into a **permanent frame**: `sdkGetNewFrame` with `permanent = TRUE`, then `sdkCopyFrame`. Release it with `sdkReleaseFrame` when it is replaced and in the destructor of the module: a permanent frame that is never released stays in memory until Usine quits.
+- `sdkReleaseFrame` is only for the permanent frames of the module. Never release an input frame: it belongs to the module that sends it. Read the pixels of an input, never write them.
+- **Test the size** before reading or writing the pixels. An input that receives no picture gives `Valid = FALSE`, `Width = Height = 0` and `Pixels = nullptr`. A new frame whose allocation failed has a size of 0 x 0. `sdkGetFramePixel` and `sdkSetFramePixel` check nothing.
+- A new frame may be one that Usine used before: **its pixels are not cleared**. Write all of them, or clear it with `sdkClearFrame`.
+- Once a frame is set with `sdkSetOutputFrame`, the next modules and the video outputs read it: do not change its pixels any more, take a new frame for the next picture. A frame of 0 x 0 pixels tells them that there is no picture.
+
+Keeping the previous frame, for a frame difference or a feedback:
+
+```cpp
+// in the class: TUsineFrame prevFrame{}; bool hasPrev = false;
+
+void MyVideoModule::onProcessVideo()
+{
+    TUsineFrame frameIn;
+    TUsineFrame frameOut;
+    sdkGetInputFrame(1, &frameIn);
+    if (!frameIn.Valid || frameIn.Width <= 0 || frameIn.Height <= 0)
+    {
+        // no picture: an empty output, rather than the frame of a former call
+        sdkGetNewFrame(&frameOut, 0, 0, FALSE);
+        sdkSetOutputFrame(1, &frameOut);
+        return;
+    }
+
+    sdkGetNewFrame(&frameOut, frameIn.Width, frameIn.Height, FALSE);
+    if (frameOut.Width != frameIn.Width || frameOut.Height != frameIn.Height)
+        return; // the allocation failed
+    // ... compute frameOut from frameIn and prevFrame (when hasPrev and of the same size) ...
+    sdkSetOutputFrame(1, &frameOut);
+
+    // keep a copy of this input for the next call, in a permanent frame of the module
+    if (!hasPrev || prevFrame.Width != frameIn.Width || prevFrame.Height != frameIn.Height)
+    {
+        if (hasPrev)
+            sdkReleaseFrame(&prevFrame);
+        sdkGetNewFrame(&prevFrame, frameIn.Width, frameIn.Height, TRUE);
+        hasPrev = true;
+    }
+    sdkCopyFrame(&frameIn, &prevFrame);
+}
+
+MyVideoModule::~MyVideoModule()
+{
+    if (hasPrev)
+        sdkReleaseFrame(&prevFrame);
+}
+```
+
+> **Example:** [VideoDimmer](video-dimmer) processes its frames this way: local to `onProcessVideo`, never kept.
+
 ---
 
 ## Background Job System
@@ -251,13 +308,13 @@ Called on the job thread before processing begins. Set up job state here.
 ```cpp
 virtual void onJobProcess();
 ```
-Called on the job thread. Execute your long-running task here.
+Called on the job thread. Execute your long-running work here.
 
 ### onJobEnd
 ```cpp
 virtual void onJobEnd();
 ```
-Called after the job thread finishes, through a notification the SDK sends to Usine in real-time mode (`numRealTime`), delayed by the duration of one audio block (`sdkGetBlockDuration`), not on the job thread. Collect results and update outputs here.
+Called after the job thread finishes, through a notification the SDK sends to Usine on the main thread queue (`numMainThread`), delayed by the duration of one audio block (`sdkGetBlockDuration`). It runs on the main thread, one at a time with the `ctNormal` parameter callbacks and never during the destruction of the module; it is neither the job thread nor the audio thread. Collect results and update outputs here.
 
 ### Automatic job parameters (`mtBackgroundJob`)
 When `onGetModuleInfo` sets `pModuleInfo->ModuleType = mtBackgroundJob`, the SDK creates two output parameters, **after** the parameters created in `onCreateParameters` (user param indices don't shift):
@@ -509,13 +566,15 @@ virtual void onLaserSendOut(int DeviceID, TUsineILDAPoint** arrayPoint,
 Defined in `sdk/UserError.h`. A module registers its messages once, then raises them:
 
 ```cpp
-inline const int ERROR_INVALID_CHUNK = RegisterError(Level::Error, "invalid saved data, it was not restored");
+inline const int ERROR_INVALID_CHUNK USINE_MODULE_LOCAL = registerReport(UReportLevel::Error, "invalid saved data, it was not restored");
 
-sdkRaiseError(ERROR_INVALID_CHUNK);                     // the registered message
-sdkRaiseError(WARNING_UNKNOWN_VERBOSITY, extraText);    // with an extra text appended
-sdkRaiseError(WARNING_WRITE, true);                     // also written in the Usine log file
-setVerbosityLevel(Verbosity::Warn);                     // hides the infos
+sdkReport(ERROR_INVALID_CHUNK);                    // the registered message
+sdkReport(WARNING_CHUNK_DESTROYED, CHUNK_NAME);    // with an extra text appended
+sdkReport(WARNING_WRITE, true);                    // also written in the Usine log file
+sdkSetVerbosity(UReportVerbosity::Warn);           // hides the infos of this instance
 ```
+
+`sdkReport`, `sdkSetVerbosity` and `sdkGetVerbosity` are members: each instance filters its messages with its own `verbosity level` combo box, added by the SDK (hidden by default, in the `Report` section, saved with the patch). From a static function, call them through the instance: `module->sdkReport(...)`.
 
 Use it instead of the raw `sdkTrace*` functions. See [ErrorHandling](error-handling).
 
